@@ -18,6 +18,10 @@ This variable will be evaluated with [URL_f](#url_f), if provided, and set to th
 
 Location to place the downloaded file.
 
+This variable will be evaluated with [path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys.
+
+### Zip Files
+
 If downloading a .zip file, the .zip file extraction destination will be the *Parent* of the `Path`. Here's how we determine the *Parent*:
 
 * If `Path` ends in '\', then the *Parent* will be one level up.
@@ -28,7 +32,14 @@ If downloading a .zip file, the .zip file extraction destination will be the *Pa
 
 This is because most zip files will extract to a sub-folder of the destination.
 
-This variable will be evaluated with [path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys.
+### Other Files
+
+If downloading a file other than .zip, such as a .ps1, the `Path` must be the full path, including file name, of the download destination. For example:
+
+```json
+"Path": "{0}\\github_release_cache\\Get-FolderItem-{1}\\Get-FolderItem.ps1",
+"Path_f": "@($env:Temp , $requirement.Version)"
+```
 
 # Optional Keys
 
@@ -141,7 +152,7 @@ Here's a full example of how I use might use custom variables to take notes:
         "Source": "https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7",
         "Version": "2014.01.16",
         "URL": "https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7/file/107404/1/Get-FolderItem.ps1",
-        "Path": "{0}\\github_release_cache\\Get-FolderItem-{1}\\",
+        "Path": "{0}\\github_release_cache\\Get-FolderItem-{1}\\Get-FolderItem.ps1",
         "Path_f": "@($env:Temp , $requirement.Version)",
         "Import": "."
     }
