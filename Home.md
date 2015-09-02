@@ -7,7 +7,7 @@ This is a simple script that reads a REQUIREMENTS document from a REQUIREMENTS.j
 * Handled more than just Modules; such as ps1 files, exe files, dll files, etc.
   * PsGet is limited to modules.
 * I didn't want to manage a directory listing of available modules.
-* Could easily see and manage requirements in a separate file, like Python's [REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
+* Could easily see and manage requirements in a separate file, like [Python's REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
 
 # Usage
 
