@@ -2,9 +2,12 @@ This is a simple script that reads a REQUIREMENTS document from a REQUIREMENTS.j
 
 **Why not just just [PsGet](http://psget.net)?** There's nothing wrong with [PsGet](http://psget.net), for modules. However, I wanted something that:
 
-* Is simple to implement per script. (PsGet is only a single line install, like REQUIREMENTS.json.)
-* Handled more than just Modules; such as ps1 files, exe files, dll files, etc. (PsGet is limited to modules.)
+* Is simple to implement per script.
+  * PsGet is very simple to implement; like REQUIREMENTS.json.
+* Handled more than just Modules; such as ps1 files, exe files, dll files, etc.
+  * PsGet is limited to modules.
 * I didn't want to manage a directory listing of available modules.
+* Could easily see and manage requirements in a separate file, like Python's [REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
 
 # Usage
 
