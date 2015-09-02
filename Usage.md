@@ -1,6 +1,33 @@
-# Usage
+Really, you just need to put the code from `requirements.ps1` at the top of your script and make a `REQUIREMENTS.json` file. It's a lot of code to add to what might be a simple script, so I prefer pulling the code directly from GitHub ...
 
-## Work from Local
+# Pull from GitHub
+
+```posh
+Invoke-Expression (Invoke-WebRequest 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/v1.2/requirements.ps1' -UseBasicParsing).Content
+```
+
+Like obnoxiously short versions of commands? I've got you covered!
+
+```posh
+iex (iwr 'https://goo.gl/YKshrq' -useb).Content
+```
+
+[Check the latest release for the latest URL.](https://github.com/UNT-CAS-ITS/REQUIREMENTS.json/releases/latest)
+
+# Pull from GitHub and Cache for a Day
+
+```posh
+$ver = '1.2'
+$req = "${env:Temp}\github_release_cache\REQUIREMENTS.json-${ver}\REQUIREMENTS.ps1"
+$url = "https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/v${ver}/requirements.ps1"
+if ((-not (Test-Path $req)) -or ((Get-ChildItem $req).CreationTime -lt (Get-Date).AddDays(-1))) {
+    New-Item -ItemType Directory -Path (Split-Path $req -Parent) -Force | Out-Null
+    Invoke-WebRequest $url -OutFile $req -UseBasicParsing
+}
+Invoke-Expression (Get-Content $req | Out-String)
+```
+
+# Work from Local
 
 ```json
 [
@@ -16,7 +43,7 @@
 ]
 ```
 
-## Download without importing
+# Download without importing
 
 This is useful when pulling binary files or something else that won't work with the  import (`.`) command.
 
@@ -34,7 +61,7 @@ This is useful when pulling binary files or something else that won't work with 
 ]
 ```
 
-## Download everything to `$env:Temp`.
+# Download everything to `$env:Temp`.
 
 ```json
 [
