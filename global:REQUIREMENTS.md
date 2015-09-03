@@ -1,0 +1,1 @@
+A global, read-only `$global:REQUIREMENTS` variable is created for use in your scripts.
