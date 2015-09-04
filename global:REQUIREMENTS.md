@@ -42,7 +42,7 @@ Import  : Import-Module $Path
 This is especially useful when requiring a binary file. For example, after my `REQUIREMENTS.json` invocation, I use this to set the `.exe` to a variable:
 
 ```powershell
-$pactester = ($global:REQUIREMENTS | ?{ $_.Command -eq 'pactester.exe' }).Command
+($global:REQUIREMENTS | ?{ $_.Command -like '*\pactester.exe' }).Command
 ```
 
 Then I use this to run the `.exe`:
