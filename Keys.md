@@ -1,12 +1,12 @@
-I consider the following to be **Expected Variables**:
+I consider the following to be **Expected Keys**:
 - [Command](#command) (required)
 - [URL](#url) (required)
 - [Path](#path) (required)
 - [Import](#import) (optional)
 
-**Note:** never place variables in any expected variables. Use the *formatter variables* in inject variables.
+**Note:** never place variables in any expected variables. Use the *formatter keys* in inject variables.
 
-I consider the following to be **Formatter Variables**:
+I consider the following to be **Formatter Keys**:
 - [Command_f](#command_f) (optional)
 - [URL_f](#url_f) (optional)
 - [Path_f](#path_f) (optional)
