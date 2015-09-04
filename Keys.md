@@ -4,7 +4,7 @@ I consider the following to be **Expected Keys**:
 - [Path](#path) (required)
 - [Import](#import) (optional)
 
-**Note:** never place variables in any expected variables. Use the *formatter keys* in inject variables.
+**Note:** never place variables in any *expected keys*. Use the *formatter keys* in inject variables.
 
 I consider the following to be **Formatter Keys**:
 - [Command_f](#command_f) (optional)
@@ -18,7 +18,7 @@ The `Command`, `URL`, and `Path` keys are required. These keys will be evaluated
 
 ## Command
 
-This is an *expected variable*.
+This is an *expected key*.
 
 Before anything is downloaded, the `Import` key is invoked and then this key is attempted to be invoked. If this key cannot be invoked (is not recognized as a command), the required object is downloaded.
 
@@ -26,7 +26,7 @@ This variable will be evaluated with [Command_f](#command_f), if provided, and s
 
 ## URL
 
-This is an *expected variable*.
+This is an *expected key*.
 
 URI/URL of the zip, ps1, exe, or other file that you want to downloaded.  If the URL ends in `.zip`, then the zip file will be extracted. See the [Path](#path) Key for to know where the zip file will be extracted to.
 
@@ -34,7 +34,7 @@ This variable will be evaluated with [URL_f](#url_f), if provided, and set to th
 
 ## Path
 
-This is an *expected variable*.
+This is an *expected key*.
 
 Location to place the downloaded file.
 
@@ -67,7 +67,7 @@ The `Import`, `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. 
 
 ## Import
 
-This is an *expected variable*.
+This is an *expected key*.
 
 This is the import command. If this key is not provided; no import will be done (useful for binary files).
 
@@ -87,7 +87,7 @@ This variable will be evaluated with [Import_f](#import_f), if provided, and set
 
 ## Command_f
 
-This is a *formatter variable*.
+This is a *formatter key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Command](#command) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -103,7 +103,7 @@ Example:
 
 ## URL_f
 
-This is a *formatter variable*.
+This is a *formatter key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [URL](#url) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -121,7 +121,7 @@ Example:
 
 ## Path_f
 
-This is a *formatter variable*.
+This is a *formatter key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Path](#path) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -139,7 +139,7 @@ Example:
 
 ## Import_f
 
-This is a *formatter variable*.
+This is a *formatter key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Import](#import) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
