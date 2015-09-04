@@ -15,10 +15,10 @@ Invoke-Expression (Invoke-WebRequest 'https://raw.githubusercontent.com/UNT-CAS-
 Like obnoxiously short versions of commands? I've got you covered!
 
 ```posh
-iex (iwr 'https://goo.gl/YKshrq' -useb).Content
+iex (iwr 'https://goo.gl/2QsYw7' -useb).Content
 ```
 
-[Check the latest release for the latest URL.](https://github.com/UNT-CAS-ITS/REQUIREMENTS.json/releases/latest)
+[Check the releases for the latest pre-release URL.](https://github.com/UNT-CAS-ITS/REQUIREMENTS.json/releases)
 
 ## Pull from GitHub and Archive
 
