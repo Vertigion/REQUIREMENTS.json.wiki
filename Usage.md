@@ -2,7 +2,9 @@ Really, you just need to put the code from `requirements.ps1` at the top of your
 
 The [global:REQUIREMENTS](global%3AREQUIREMENTS) also contains some good usage examples that I have in production.
 
-# Pull from GitHub
+# Import REQUIREMENTS.json requirements
+
+## Pull from GitHub Everytime
 
 ```posh
 Invoke-Expression (Invoke-WebRequest 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/v1.2/requirements.ps1' -UseBasicParsing).Content
@@ -16,7 +18,22 @@ iex (iwr 'https://goo.gl/YKshrq' -useb).Content
 
 [Check the latest release for the latest URL.](https://github.com/UNT-CAS-ITS/REQUIREMENTS.json/releases/latest)
 
-# Pull from GitHub and Cache for a Day
+## Pull from GitHub and Archive
+
+This also shows use of `Unblock-File` because I've seen cases where the downloaded string won't execute because it's blocked; even with the execution policy set properly. I don't understand how the string can be blocked, but this gets around the issue.
+
+```powershell
+$requirements_version = 'v1.4-beta.2'
+$url = "https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/${requirements_version}/requirements.ps1"
+$req_ps1 = "${env:Temp}\requirements_${requirements_version}.ps1"
+if (-not (Test-Path $req_ps1)) {
+    Invoke-WebRequest $url -OutFile $req_ps1 -UseBasicParsing
+    Unblock-File $req_ps1
+}
+& $req_ps1
+```
+
+## Pull from GitHub and Cache for a Day
 
 ```posh
 $ver = '1.2'
@@ -29,7 +46,9 @@ if ((-not (Test-Path $req)) -or ((Get-ChildItem $req).CreationTime -lt (Get-Date
 Invoke-Expression (Get-Content $req | Out-String)
 ```
 
-# Work from Local
+# REQUIREMENTS.json Examples
+
+## Work from Local
 
 ```json
 [
@@ -45,7 +64,7 @@ Invoke-Expression (Get-Content $req | Out-String)
 ]
 ```
 
-# Download without importing
+## Download Without Importing
 
 This is useful when pulling binary files or something else that won't work with the  import (`.`) command.
 
@@ -63,7 +82,7 @@ This is useful when pulling binary files or something else that won't work with 
 ]
 ```
 
-# Download everything to `$env:Temp`.
+## Download to `$env:Temp`
 
 ```json
 [
