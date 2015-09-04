@@ -76,6 +76,26 @@ This is useful when pulling binary files or something else that won't work with 
 ]
 ```
 
+# Known Issues
+
+## Expected Variables Cannot Contain Variables
+
+This isn't really an issue as much as a result of functionality. Never place variables in any [expected keys](Keys). Use the [formatter keys](Keys) to inject variables.
+
+**Good:**
+
+```json
+"Import": "Import-Module {0}",
+"Import_f": "$Path"
+```
+
+**Bad:**
+
+```json
+"Import": "Import-Module $Path"
+```
+
+### Example
 **Note:** the following will *not* work because the `$env:Temp` variable will *not* be evaluated:
 
 ```json
