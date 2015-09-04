@@ -4,7 +4,7 @@ I consider the following to be **Expected Keys**:
 - [Path](#path) (required)
 - [Import](#import) (optional)
 
-**Note:** never place variables in any *expected keys*. Use the *formatter keys* in inject variables.
+**Note:** never place variables in any *expected keys*. Use the *formatter keys* to inject variables.
 
 I consider the following to be **Formatter Keys**:
 - [Command_f](#command_f) (optional)
