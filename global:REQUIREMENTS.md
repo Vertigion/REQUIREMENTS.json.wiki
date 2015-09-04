@@ -5,6 +5,7 @@ For example, this JSON:
 ```json
 [
     {
+        "Name": "pactester.exe",
         "Command": "pactester.exe",
         "Version": "1.3.1",
         "URL": "https://github.com/pacparser/pacparser/releases/download/{0}/pacparser-{0}-win32.zip",
@@ -13,6 +14,7 @@ For example, this JSON:
         "Path_f": "@($env:Temp , $requirement.Version)"
     },
     {
+        "Name": "Invoke-Pester",
         "Command": "Invoke-Pester",
         "Version": "3.3.9",
         "URL": "https://github.com/pester/Pester/archive/{0}.zip",
@@ -23,6 +25,7 @@ For example, this JSON:
         "Import_f": "$Path"
     },
     {
+        "Name": "Get-FolderItem",
         "Command": "Get-FolderItem",
         "Version": "2014.01.16",
         "Source": "https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7",
@@ -37,17 +40,20 @@ For example, this JSON:
 Will create this `$global:REQUIREMENTS` object:
 
 ```powershell
+Name    : pactester.exe
 Command : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\pactester.exe
 Version : 1.3.1
 URL     : https://github.com/pacparser/pacparser/releases/download/1.3.1/pacparser-1.3.1-win32.zip
 Path    : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\
 
+Name    : Invoke-Pester
 Command : Invoke-Pester
 Version : 3.3.9
 URL     : https://github.com/pester/Pester/archive/3.3.9.zip
 Path    : C:\Users\VertigoRay\Documents\WindowsPowerShell\Modules\Pester-3.3.9\Pester.psd1
 Import  : Import-Module C:\Users\VertigoRay\Documents\WindowsPowerShell\Modules\Pester-3.3.9\Pester.psd1
 
+Name    : Get-FolderItem
 Command : Get-FolderItem
 Version : 2014.01.16
 Source  : https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7
@@ -59,7 +65,7 @@ Import  : .
 This is especially useful when requiring a binary file. For example, after my `REQUIREMENTS.json` invocation, I use this to set the `.exe` to a variable:
 
 ```powershell
-$pactester = ($global:REQUIREMENTS | ?{ $_.Command -like '*\pactester.exe' }).Command
+$pactester = ($global:REQUIREMENTS | ?{ $_.Name -eq 'pactester.exe' }).Command
 ```
 
 Then I use this to run the `.exe`:
