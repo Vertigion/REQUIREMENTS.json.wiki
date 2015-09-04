@@ -2,7 +2,9 @@ Really, you just need to put the code from `requirements.ps1` at the top of your
 
 The [global:REQUIREMENTS](global%3AREQUIREMENTS) also contains some good usage examples that I have in production.
 
-# Import REQUIREMENTS.json requirements
+# Execute `requirements.ps1` Script
+
+In order for this to work, you need to execute the `requirements.ps1` at the top of your script; it should be one of the first lines. Alternatively, you can just paste all the contents from requirements.ps1 in the top of your script ... but that's just stupid. :smile: 
 
 ## Pull from GitHub Everytime
 
