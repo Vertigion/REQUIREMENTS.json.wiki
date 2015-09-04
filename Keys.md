@@ -1,8 +1,24 @@
+I consider the following to be **Expected Variables**:
+- [Command](#command) (required)
+- [URL](#url) (required)
+- [Path](#path) (required)
+- [Import](#import) (optional)
+
+**Note:** never place variables in any expected variables. Use the *formatter variables* in inject variables.
+
+I consider the following to be **Formatter Variables**:
+- [Command_f](#command_f) (optional)
+- [URL_f](#url_f) (optional)
+- [Path_f](#path_f) (optional)
+- [Import_f](#import_f) (optional)
+
 # Required Keys
 
 The `Command`, `URL`, and `Path` keys are required. These keys will be evaluated with the corresponding `_f` key, and they will be set to corresponding variable names. Formatter Keys can use other keys in the `_f` key to make more dynamic imports; see [optional keys](#optional-keys) for more information.  See [usage](Usage) for full examples.
 
 ## Command
+
+This is an *expected variable*.
 
 Before anything is downloaded, the `Import` key is invoked and then this key is attempted to be invoked. If this key cannot be invoked (is not recognized as a command), the required object is downloaded.
 
@@ -10,11 +26,15 @@ This variable will be evaluated with [Command_f](#command_f), if provided, and s
 
 ## URL
 
+This is an *expected variable*.
+
 URI/URL of the zip, ps1, exe, or other file that you want to downloaded.  If the URL ends in `.zip`, then the zip file will be extracted. See the [Path](#path) Key for to know where the zip file will be extracted to.
 
 This variable will be evaluated with [URL_f](#url_f), if provided, and set to the `$URL` variable. You can use this variable in other `_f` keys.
 
 ## Path
+
+This is an *expected variable*.
 
 Location to place the downloaded file.
 
@@ -47,6 +67,8 @@ The `Import`, `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. 
 
 ## Import
 
+This is an *expected variable*.
+
 This is the import command. If this key is not provided; no import will be done (useful for binary files).
 
 If you wish to import a simple .ps1 file with a function, just set `Import` to ".". This will execute `. $Path` as import command.  Example:
@@ -65,6 +87,8 @@ This variable will be evaluated with [Import_f](#import_f), if provided, and set
 
 ## Command_f
 
+This is a *formatter variable*.
+
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Command](#command) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
 Example:
@@ -78,6 +102,8 @@ Example:
 **Result:** `$Command = 'C:\Temp\pactester.exe'`
 
 ## URL_f
+
+This is a *formatter variable*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [URL](#url) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -95,6 +121,8 @@ Example:
 
 ## Path_f
 
+This is a *formatter variable*.
+
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Path](#path) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
 Example:
@@ -110,6 +138,8 @@ Example:
 **Result:** `$Path= 'C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\'`
 
 ## Import_f
+
+This is a *formatter variable*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Import](#import) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
