@@ -39,13 +39,44 @@ if (-not (Test-Path $req_ps1)) {
 
 ```posh
 $ver = '1.2'
-$req = "${env:Temp}\github_release_cache\REQUIREMENTS.json-${ver}\REQUIREMENTS.ps1"
 $url = "https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/v${ver}/requirements.ps1"
-if ((-not (Test-Path $req)) -or ((Get-ChildItem $req).CreationTime -lt (Get-Date).AddDays(-1))) {
-    New-Item -ItemType Directory -Path (Split-Path $req -Parent) -Force | Out-Null
-    Invoke-WebRequest $url -OutFile $req -UseBasicParsing
+$req_ps1 = "${env:Temp}\github_release_cache\REQUIREMENTS.json-${ver}\REQUIREMENTS.ps1"
+if ((-not (Test-Path $req_ps1)) -or ((Get-ChildItem $req_ps1).CreationTime -lt (Get-Date).AddDays(-1))) {
+    New-Item -ItemType Directory -Path (Split-Path $req_ps1 -Parent) -Force | Out-Null
+    Invoke-WebRequest $url -OutFile $req_ps1 -UseBasicParsing
 }
-Invoke-Expression (Get-Content $req | Out-String)
+& $req
+```
+
+## How I Use with Jenkins
+
+When using this in [Jenkins](https://jenkins-ci.org), I like to break out the download of the into a separate *Build Step*. This *Build Step* downloads the file so my [Jenkins](https://jenkins-ci.org) server isn't downloading the `requirements.ps1` from GitHub over and over. I have several hourly jobs that utilize this method.
+
+I create a *Windows PowerShell* Build Step as shown:
+
+```powershell
+$requirements_version = 'master'
+$url = "https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/${requirements_version}/requirements.ps1"
+$env:REQUIREMENTS_PS1 = "${env:Temp}\requirements_${requirements_version}.ps1"
+if (-not (Test-Path $env:REQUIREMENTS_PS1)) {
+    Invoke-WebRequest $url -OutFile $env:REQUIREMENTS_PS1 -UseBasicParsing
+    Unblock-File $env:REQUIREMENTS_PS1
+}
+$env:REQUIREMENTS_PS1 | Export-Clixml 'REQUIREMENTS_PS1'
+```
+
+The last line of the previous step stores the path to a file so it can be picked up by the next *Build Step*. Unfortunately, the environment variables won't carry to the next *Build Step* without help. You might be able to use [EnvInject Plugin](https://wiki.jenkins-ci.org/display/JENKINS/EnvInject+Plugin), but my way works fine for me without using another plugin.
+
+On the following *Build Step*, where you need the `requirements.ps1` full path, use the following command:
+
+```powershell
+$env:REQUIREMENTS_PS1 = Import-Clixml 'REQUIREMENTS_PS1'
+```
+
+You can then execute `requirements.ps1` script like this:
+
+```powershell
+& $env:REQUIREMENTS_PS1
 ```
 
 # REQUIREMENTS.json Examples
