@@ -95,8 +95,7 @@ This isn't really an issue as much as a result of functionality. Never place var
 "Import": "Import-Module $Path"
 ```
 
-### Example
-**Note:** the following will *not* work because the `$env:Temp` variable will *not* be evaluated:
+**Note:** even the following will *not* work because the `$env:Temp` variable will *not* be evaluated:
 
 ```json
 "Path": "${env:Temp}\\github_release_cache\\Write-Log-{0}\\Write-Log.ps1",
