@@ -119,6 +119,7 @@ This isn't really an issue as much as a result of functionality. Never place var
 **Note:** even the following will *not* work because the `$env:Temp` variable will *not* be evaluated:
 
 ```json
+"Version": "1.1.1",
 "Path": "${env:Temp}\\github_release_cache\\Write-Log-{0}\\Write-Log.ps1",
 "Path_f": "$requirement.Version"
 ```
