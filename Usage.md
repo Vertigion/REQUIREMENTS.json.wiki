@@ -1,5 +1,7 @@
 Really, you just need to put the code from `requirements.ps1` at the top of your script and make a `REQUIREMENTS.json` file. It's a lot of code to add to what might be a simple script, so I prefer pulling the code directly from GitHub ...
 
+The [global:REQUIREMENTS](global%3AREQUIREMENTS) also contains some good usage examples that I have in production.
+
 # Pull from GitHub
 
 ```posh
