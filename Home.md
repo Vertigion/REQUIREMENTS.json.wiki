@@ -13,4 +13,4 @@ All functionality is done in a [single, simple script](requirements.ps1). This s
 * I didn't want to manage a directory listing of available imports.
 * Could easily see and manage requirements in a separate file, like [Python's REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
   * In order to accomplish the same thing using *PsGet*, your script would have to contain the install command for *PsGet* and the install commands for each module your want to install.
-  * *REQUIREMENTS.json* requires one line in your script, and a separate file for managing your requirements, , like [Python's REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
+  * *REQUIREMENTS.json* requires one line in your script, and a separate file for managing your requirements, like [Python's REQUIREMENTS.txt](https://pip.readthedocs.org/en/1.1/requirements.html).
