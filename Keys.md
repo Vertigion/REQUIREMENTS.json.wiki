@@ -46,7 +46,7 @@ If downloading a .zip file, the .zip file extraction destination will be the *Pa
 
 * If `Path` ends in '\', then the *Parent* will be one level up.
   * Example: `C:\a\b\c\d\e\f\g\`; the *Parent* is: `C:\a\b\c\d\e\f`
-* If `Path` down *not* end in '\', then the *Parent* will be two levels up.
+* If `Path` does *not* end in '\', then the *Parent* will be two levels up.
   * Example: `C:\a\b\c\d\e\f\g`; the *Parent* is: `C:\a\b\c\d\e`
   * Practical Example: `C:\a\b\c\d\e\f\g.exe`; the *Parent* is: `C:\a\b\c\d\e`
 
