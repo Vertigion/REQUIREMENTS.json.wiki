@@ -141,7 +141,7 @@ The `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. Use them t
 
 ## Command_f
 
-This is a *formatter key*.
+This is a *formatter, optional key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Command](#command) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -157,7 +157,7 @@ Example:
 
 ## URL_f
 
-This is a *formatter key*.
+This is a *formatter, optional key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [URL](#url) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -175,7 +175,7 @@ Example:
 
 ## Path_f
 
-This is a *formatter key*.
+This is a *formatter, optional key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Path](#path) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
@@ -193,7 +193,7 @@ Example:
 
 ## Import_f
 
-This is a *formatter key*.
+This is a *formatter, optional key*.
 
 This is the [string format parameters](http://blogs.technet.com/b/heyscriptingguy/archive/2013/03/11/understanding-powershell-and-basic-string-formatting.aspx) for the [Import](#import) key. This makes things very dynamic, especially when combined with your [custom keys](#custom-keys).
 
