@@ -95,6 +95,15 @@ $REQUIREMENTS_json_locations = @(
 )
 ```
 
+Okay ... I'll try to explain it without all the code:
+
+- Assuming your current working directory is `C:\Temp` but your Script is being called from `C:\Scripts\thing.ps1`.
+- The `REQUIREMENTS.json` file will be looked for in the following locations, in this order:
+  1. `C:\Scripts\thing_REQUIREMENTS.json`
+  1. `C:\Temp\thing_REQUIREMENTS.json`
+  1. `C:\Scripts\REQUIREMENTS.json`
+  1. `C:\Temp\REQUIREMENTS.json`
+
 ## Work from Local
 
 ```json
