@@ -5,7 +5,7 @@ For example, this JSON:
 ```json
 [
     {
-        "Name": "pactester.exe",
+        "Name": "pacparser",
         "Command": "pactester.exe",
         "Version": "1.3.1",
         "URL": "https://github.com/pacparser/pacparser/releases/download/{0}/pacparser-{0}-win32.zip",
@@ -14,7 +14,7 @@ For example, this JSON:
         "Path_f": "@($env:Temp , $requirement.Version)"
     },
     {
-        "Name": "Invoke-Pester",
+        "Name": "Pester",
         "Command": "Invoke-Pester",
         "Version": "3.3.9",
         "URL": "https://github.com/pester/Pester/archive/{0}.zip",
