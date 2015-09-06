@@ -1,4 +1,4 @@
-A global, read-only `$global:REQUIREMENTS` variable is created for use in your scripts.
+A global, read-only variable is created for use in your scripts. The variable, `$global:REQUIREMENTS`, was created for two reasons: debugging and usage in your scripts. What do I mean? Maybe it's easier to just show you ...
 
 For example, this JSON:
 
