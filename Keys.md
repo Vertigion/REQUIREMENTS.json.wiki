@@ -12,13 +12,13 @@ I consider the following to be **Formatter Keys**:
 - [Path_f](#path_f) (optional)
 - [Import_f](#import_f) (optional)
 
-# Required Keys
+# Expected Keys
 
-The `Command`, `URL`, and `Path` keys are required. These keys will be evaluated with the corresponding `_f` key, and they will be set to corresponding variable names. Formatter Keys can use other keys in the `_f` key to make more dynamic imports; see [optional keys](#optional-keys) for more information.  See [usage](Usage) for full examples.
+The `Command`, `URL`, `Path`, and `Import` keys are expected. These keys will be evaluated with the corresponding `_f` key, and they will be set to corresponding variable names. Formatter Keys can use other keys in the `_f` key to make more dynamic imports; see [optional keys](#optional-keys) for more information.  See [usage](Usage) for full examples.
 
 ## Command
 
-This is an *expected key*. This variable will be evaluated with [Command_f](#command_f), if provided, and set to the `$Command` variable. You can use this variable in other `_f` keys. Explanation:
+This is an *expected, required key*. This variable will be evaluated with [Command_f](#command_f), if provided, and set to the `$Command` variable. You can use this variable in other `_f` keys. Explanation:
 
 ```powershell
 $Command = $requirement.Command -f $requirement.Command_f
@@ -63,7 +63,7 @@ If `Import` is something else, we try `Test-Path $Command`. If that fails, we tr
 
 ## URL
 
-This is an *expected key*. This variable will be evaluated with [URL_f](#url_f), if provided, and set to the `$URL` variable. You can use this variable in other `_f` keys. Explanation:
+This is an *expected, required key*. This variable will be evaluated with [URL_f](#url_f), if provided, and set to the `$URL` variable. You can use this variable in other `_f` keys. Explanation:
 
 ```powershell
 $URL = $requirement.URL -f $requirement.URL_f
@@ -73,7 +73,7 @@ URI/URL of the zip, ps1, exe, or other file that you want to downloaded.  If the
 
 ## Path
 
-This is an *expected key*. This key will be evaluated with [Path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys. Explanation:
+This is an *expected, required key*. This key will be evaluated with [Path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys. Explanation:
 
 ```powershell
 $Path = $requirement.Path -f $requirement.Path_f
@@ -106,13 +106,9 @@ If downloading a file other than .zip, such as a .ps1, the `Path` should be the 
 
 If the `Path` is a folder, `requirements.ps1` will look at 
 
-# Optional Keys
-
-The `Import`, `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. Use them to format (`-f`) the corresponding keys. The `$requirement` variable refers to the current requirement; this is useful for injecting the value of one key into the value of another.
-
 ## Import
 
-This is an *expected key*. This variable will be evaluated with [Import_f](#import_f), if provided, and set to the `$Import` variable. You can use this variable in other `_f` keys. Explanation:
+This is an *expected, optional key*. This variable will be evaluated with [Import_f](#import_f), if provided, and set to the `$Import` variable. You can use this variable in other `_f` keys. Explanation:
 
 ```powershell
 $Import = $requirement.Import -f $requirement.Import_f
@@ -138,6 +134,10 @@ Otherwise, you will need to supply the complete import command. Example:
 "Import": "Import-Module {0}\\Pester.psd1",
 "Import_f": "$Path"
 ```
+
+# Formatter Keys
+
+The `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. Use them to format (`-f`) the corresponding keys. The `$requirement` variable refers to the current requirement; this is useful for injecting the value of one key into the value of another.
 
 ## Command_f
 
