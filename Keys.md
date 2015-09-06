@@ -18,72 +18,126 @@ The `Command`, `URL`, and `Path` keys are required. These keys will be evaluated
 
 ## Command
 
-This is an *expected key*.
+This is an *expected key*. This variable will be evaluated with [Command_f](#command_f), if provided, and set to the `$Command` variable. You can use this variable in other `_f` keys. Explanation:
 
-Before anything is downloaded, the `Import` key is invoked and then this key is attempted to be invoked. If this key cannot be invoked (is not recognized as a command), the required object is downloaded.
+```powershell
+$Command = $requirement.Command -f $requirement.Command_f
+```
 
-This variable will be evaluated with [Command_f](#command_f), if provided, and set to the `$Command` variable. You can use this variable in other `_f` keys.
+Before anything is downloaded, the `Import` key is invoked, and this key is attempted to be verified. If this key cannot be verified (is not recognized as a command), the required object is downloaded. Then, the `Import` key is re-invoked, and this key is attempted to be re-verified. If re-verification fails, `requirements.ps1` will throw and error.
+
+### Command Verification
+
+Command verification depends on how/if we import the command.
+
+#### Import: .
+
+If `Import` is `"."`, we attempt to validate with `Get-Command`. Example:
+
+```powershell
+Get-Command $Command
+```
+
+#### Import: Import-Module
+
+If `Import` is `"Import-Module"`, we attempt to validate with `Get-Command`. Example:
+
+```powershell
+Get-Command $Command
+```
+
+#### Import: $null
+
+If `Import` is `$null` (or not provided), we attempt to validate with `Test-Path` using `Path` and `Command`. Example:
+
+```powershell
+$PathCommand = Join-Path $Path $Command
+Test-Path $PathCommand
+```
+
+**Note:** `$PathCommand` is then added to [global:REQUIREMENTS](global:REQUIREMENTS).
+
+#### Import is Something Else
+
+If `Import` is something else, we try `Test-Path $Command`. If that fails, we try `Get-Command $Command`.
 
 ## URL
 
-This is an *expected key*.
+This is an *expected key*. This variable will be evaluated with [URL_f](#url_f), if provided, and set to the `$URL` variable. You can use this variable in other `_f` keys. Explanation:
+
+```powershell
+$URL = $requirement.URL -f $requirement.URL_f
+```
 
 URI/URL of the zip, ps1, exe, or other file that you want to downloaded.  If the URL ends in `.zip`, then the zip file will be extracted. See the [Path](#path) Key for to know where the zip file will be extracted to.
 
-This variable will be evaluated with [URL_f](#url_f), if provided, and set to the `$URL` variable. You can use this variable in other `_f` keys.
-
 ## Path
 
-This is an *expected key*.
+This is an *expected key*. This key will be evaluated with [Path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys. Explanation:
 
-Location to place the downloaded file.
+```powershell
+$Path = $requirement.Path -f $requirement.Path_f
+```
 
-This variable will be evaluated with [path_f](#path_f), if provided, and set to the `$Path` variable. You can use this variable in other `_f` keys.
+This key defines the local location to place the downloaded file. If your `Path` is a folder, `Path` must end in a `\`. Explation:
+
+```json
+"Path": "C:\\Temp\\",
+```
 
 ### Zip Files
 
 If downloading a .zip file, the .zip file extraction destination will be the *Parent* of the `Path`. Here's how we determine the *Parent*:
 
-* If `Path` ends in '\', then the *Parent* will be one level up.
-  * Example: `C:\a\b\c\d\e\f\g\`; the *Parent* is: `C:\a\b\c\d\e\f`
-* If `Path` does *not* end in '\', then the *Parent* will be two levels up.
-  * Example: `C:\a\b\c\d\e\f\g`; the *Parent* is: `C:\a\b\c\d\e`
-  * Practical Example: `C:\a\b\c\d\e\f\g.exe`; the *Parent* is: `C:\a\b\c\d\e`
-
-This is because most zip files will extract to a sub-folder of the destination.
+* If `Path` ends in '\', then the *Parent* will be the `Path`.
+  * Example: `C:\a\b\c\d\e\f\g\`; the *Parent* is: `C:\a\b\c\d\e\f\g`
+* If `Path` does *not* end in '\', then the *Parent* will be one level up.
+  * Example: `C:\a\b\c\d\e\f\g`; the *Parent* is: `C:\a\b\c\d\e\f`
+  * Practical Example: `C:\a\b\c\d\e\f\g.exe`; the *Parent* is: `C:\a\b\c\d\e\f`
 
 ### Other Files
 
-If downloading a file other than .zip, such as a .ps1, the `Path` must be the full path, including file name, of the download destination. For example:
+If downloading a file other than .zip, such as a .ps1, the `Path` should be the full path, including file name, of the download destination. For example:
 
 ```json
 "Path": "{0}\\github_release_cache\\Get-FolderItem-{1}\\Get-FolderItem.ps1",
 "Path_f": "@($env:Temp , $requirement.Version)"
 ```
 
+If the `Path` is a folder, `requirements.ps1` will look at 
+
 # Optional Keys
 
-The `Import`, `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. Use them to format (`-f`) the corresponding keys. The `$requirement` variable refers to the current requirement; this is useful for injecting the value of one key into the value of another. Only `URL` and `Path` use `-f` operators.
+The `Import`, `Command_f`, `URL_f`, `Path_f`, and `Import_f` keys are optional. Use them to format (`-f`) the corresponding keys. The `$requirement` variable refers to the current requirement; this is useful for injecting the value of one key into the value of another.
 
 ## Import
 
-This is an *expected key*.
+This is an *expected key*. This variable will be evaluated with [Import_f](#import_f), if provided, and set to the `$Import` variable. You can use this variable in other `_f` keys. Explanation:
+
+```powershell
+$Import = $requirement.Import -f $requirement.Import_f
+```
 
 This is the import command. If this key is not provided; no import will be done (useful for binary files).
 
-If you wish to import a simple .ps1 file with a function, just set `Import` to ".". This will execute `. $Path` as import command.  Example:
+If you wish to import a simple .ps1 file with a function, just set `Import` to ".". This will execute `. $Path` as the import command. Example:
 
 ```json
 "Import": "."
 ```
 
-Otherwise, you will need to supply the complete import command. Exampl:
+Additionally, if you wish to import a module, just set the `Import` to "Import-Module". This will execute `Import-Module $Path` as the import command. Example:
 
 ```json
-"Import": "Import-Module $Path"
+"Import": "Import-Module"
 ```
 
-This variable will be evaluated with [Import_f](#import_f), if provided, and set to the `$Import` variable. You can use this variable in other `_f` keys.
+Otherwise, you will need to supply the complete import command. Example:
+
+```json
+"Import": "Import-Module {0}\\Pester.psd1",
+"Import_f": "$Path"
+```
 
 ## Command_f
 
@@ -172,7 +226,7 @@ I've already given several examples setting a `Version` custom key and using the
 
 **Result:** `$URL= 'https://github.com/pacparser/pacparser/releases/download/1.3.1/pacparser-1.3.1-win32.zip'`
 
-Here's a full example of how I use might use custom variables to take notes:
+Here's a full example of how I use might use custom keys to take notes:
 
 ```json
 [
