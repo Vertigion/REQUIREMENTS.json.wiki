@@ -66,7 +66,7 @@ Import      : .
 This is especially useful when requiring a binary file. For example, after my `REQUIREMENTS.json` invocation, I use this to set the `.exe` to a variable:
 
 ```powershell
-$pactester = ($global:REQUIREMENTS | ?{ $_.Name -eq 'pactester.exe' }).Command
+$pactester = ($global:REQUIREMENTS | ?{ $_.Name -eq 'pactester.exe' }).PathCommand
 ```
 
 Then I use this to run the `.exe`:
