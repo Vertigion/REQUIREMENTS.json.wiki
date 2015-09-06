@@ -84,8 +84,8 @@ You can then execute `requirements.ps1` script like this:
 The `REQUIREMENTS.json` file will be looked for in the Script's directory and the current working directory. Additionally, the `REQUIREMENTS.json` file will be looked for with the Script's BaseName appended to the front; with an underscore (`_`) as a separator. This allows multiple scripts in the same directory to exist with different `REQUIREMENTS.json` files.  Here's an excerpt from the code that might help you understand:
 
 ```powershell
-$MyInvocationPathParent = if ($MyInvocation.MyCommand.Path) { Split-Path $MyInvocation.MyCommand.Path -Parent } else {  Get-Location }
-$MyInvocationPathLeafBaseName = if ($MyInvocation.MyCommand.Path) { ([io.fileinfo](Split-Path $MyInvocation.MyCommand.Path -Leaf)).BaseName } else {  $null }
+$MyInvocationPathParent = if ($MyInvocation.MyCommand.Path) { Split-Path $MyInvocation.MyCommand.Path -Parent } else { Get-Location }
+$MyInvocationPathLeafBaseName = if ($MyInvocation.MyCommand.Path) { ([io.fileinfo](Split-Path $MyInvocation.MyCommand.Path -Leaf)).BaseName } else { $null }
 
 $REQUIREMENTS_json_locations = @(
     "${MyInvocationPathParent}\${MyInvocationPathLeafBaseName}_REQUIREMENTS.json",
