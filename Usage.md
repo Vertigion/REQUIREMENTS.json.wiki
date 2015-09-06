@@ -185,3 +185,17 @@ The final path would be (notice the single quotes; paste it into powershell if y
 ```posh
 '${env:Temp}\github_release_cache\Write-Log-1.1.1\Write-Log.ps1'
 ```
+
+Still confused?
+
+```posh
+PS C:\> cd '${env:Temp}'
+cd : Cannot find drive. A drive with the name '${env' does not exist.
+At line:1 char:1
++ cd '${env:Temp}'
++ ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (${env:String) [Set-Location], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
+```
+
+Still confused? Just trust me ... never place variables in any [expected keys](Keys). Also, consider a career change ... underwater basket weaving might suit you. :grin:
