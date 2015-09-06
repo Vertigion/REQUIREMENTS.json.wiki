@@ -40,14 +40,14 @@ For example, this JSON:
 Will create this `$global:REQUIREMENTS` object:
 
 ```powershell
-Name        : pactester.exe
+Name        : pacparser
 Command     : pactester.exe
 Version     : 1.3.1
 URL         : https://github.com/pacparser/pacparser/releases/download/1.3.1/pacparser-1.3.1-win32.zip
 Path        : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\
 PathCommand : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\pactester.exe
 
-Name        : Invoke-Pester
+Name        : Pester
 Command     : Invoke-Pester
 Version     : 3.3.9
 URL         : https://github.com/pester/Pester/archive/3.3.9.zip
@@ -66,7 +66,7 @@ Import      : .
 This is especially useful when requiring a binary file. For example, after my `REQUIREMENTS.json` invocation, I use this to set the `.exe` to a variable:
 
 ```powershell
-$pactester = ($global:REQUIREMENTS | ?{ $_.Name -eq 'pactester.exe' }).PathCommand
+$pactester = ($global:REQUIREMENTS | ?{ $_.Name -eq 'pacparser' }).PathCommand
 ```
 
 Then I use this to run the `.exe`:
