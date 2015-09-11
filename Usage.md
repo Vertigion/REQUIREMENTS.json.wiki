@@ -9,7 +9,7 @@ In order for this to work, you need to execute the `requirements.ps1` at the top
 ## Pull from GitHub Everytime
 
 ```posh
-Invoke-Expression (Invoke-WebRequest 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/v1.2/requirements.ps1' -UseBasicParsing).Content
+Invoke-Expression (Invoke-WebRequest 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/v1.2/requirements.ps1' -UseBasicParsing).Content
 ```
 
 Like obnoxiously short versions of commands? I've got you covered!
@@ -18,7 +18,7 @@ Like obnoxiously short versions of commands? I've got you covered!
 iex (iwr 'https://goo.gl/2QsYw7' -useb).Content
 ```
 
-[Check the releases for the latest pre-release URL.](https://github.com/UNT-CAS-ITS/REQUIREMENTS.json/releases)
+[Check the releases for the latest pre-release URL.](https://github.com/Vertigion/REQUIREMENTS.json/releases)
 
 ## Pull from GitHub and Archive
 
@@ -27,7 +27,7 @@ This also shows use of `Unblock-File` because I've seen cases where the download
 ```powershell
 $REQUIREMENTS_JSON = @{
     'version' = 'v1.5';
-    'url' = 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/{0}/requirements.ps1';
+    'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
 if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
@@ -42,7 +42,7 @@ if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
 ```posh
 $REQUIREMENTS_JSON = @{
     'version' = 'v1.5';
-    'url' = 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/{0}/requirements.ps1';
+    'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
 if (
@@ -65,7 +65,7 @@ I create a *Windows PowerShell* Build Step as shown:
 ```powershell
 $REQUIREMENTS_JSON = @{
     'version' = 'v1.5';
-    'url' = 'https://raw.githubusercontent.com/UNT-CAS-ITS/REQUIREMENTS.json/{0}/requirements.ps1';
+    'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
 if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
