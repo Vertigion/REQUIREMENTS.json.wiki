@@ -31,6 +31,7 @@ $REQUIREMENTS_JSON = @{
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
 if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
+    New-Item -ItemType Directory -Path (Split-Path $REQUIREMENTS_JSON.path -Parent) -Force | Out-Null
     Invoke-WebRequest ($REQUIREMENTS_JSON.url -f $REQUIREMENTS_JSON.version) -OutFile ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) -UseBasicParsing
     Unblock-File ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version)
 }
