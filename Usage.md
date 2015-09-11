@@ -35,7 +35,7 @@ if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
     Invoke-WebRequest ($REQUIREMENTS_JSON.url -f $REQUIREMENTS_JSON.version) -OutFile ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) -UseBasicParsing
     Unblock-File ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version)
 }
-& ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version)
+Invoke-Expression (Get-Content ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) | Out-String)
 ```
 
 ## Pull from GitHub and Cache for a Day
@@ -54,7 +54,7 @@ if (
     Invoke-WebRequest ($REQUIREMENTS_JSON.url -f $REQUIREMENTS_JSON.version) -OutFile ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) -UseBasicParsing
     Unblock-File ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version)
 }
-& ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version)
+Invoke-Expression (Get-Content ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) | Out-String)
 ```
 
 ## How I Use with Jenkins
@@ -82,7 +82,7 @@ The last line of the previous step stores the path to a file so it can be picked
 On the following *Build Step*, where you can execute `requirements.ps1` script like this::
 
 ```powershell
-& (Import-Clixml 'REQUIREMENTS_PS1')
+Invoke-Expression (Get-Content (Import-Clixml 'REQUIREMENTS_PS1') | Out-String)
 ```
 
 # REQUIREMENTS.json Examples
