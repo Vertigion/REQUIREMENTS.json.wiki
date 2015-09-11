@@ -138,7 +138,7 @@ This is useful when pulling binary files or something else that won't work with 
 	        "Version": "1.3.1",
 	        "URL": "https://github.com/pacparser/pacparser/releases/download/{0}/pacparser-{0}-win32.zip",
 	        "URL_f": "$requirement.Version",
-	        "Path": "{0}\\github_release_cache\\pacparser-{1}-win32\\",
+	        "Path": "{0}\\REQUIREMENTS.json\\pacparser-{1}-win32\\",
 	        "Path_f": "@($env:Temp , $requirement.Version)"
 	}
 ]
@@ -153,7 +153,7 @@ This is useful when pulling binary files or something else that won't work with 
 		"Version": "1.1.1",
 		"URL": "https://github.com/UNT-CAS-ITS/Write-Log/archive/v{0}.zip",
 		"URL_f": "$requirement.Version",
-		"Path": "{0}\\github_release_cache\\Write-Log-{1}\\Write-Log.ps1",
+		"Path": "{0}\\REQUIREMENTS.json\\Write-Log-{1}\\Write-Log.ps1",
 		"Path_f": "@($env:Temp , $requirement.Version)"
 	}
 ]
@@ -182,7 +182,7 @@ This isn't really an issue as much as a result of functionality. Never place var
 
 ```json
 "Version": "1.1.1",
-"Path": "${env:Temp}\\github_release_cache\\Write-Log-{0}\\Write-Log.ps1",
+"Path": "${env:Temp}\\REQUIREMENTS.json\\Write-Log-{0}\\Write-Log.ps1",
 "Path_f": "$requirement.Version"
 ```
 
