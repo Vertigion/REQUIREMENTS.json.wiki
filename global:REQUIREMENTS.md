@@ -10,7 +10,7 @@ For example, this JSON:
         "Version": "1.3.1",
         "URL": "https://github.com/pacparser/pacparser/releases/download/{0}/pacparser-{0}-win32.zip",
         "URL_f": "$requirement.Version",
-        "Path": "{0}\\github_release_cache\\pacparser-{1}-win32\\",
+        "Path": "{0}\\REQUIREMENTS.json\\pacparser-{1}-win32\\",
         "Path_f": "@($env:Temp , $requirement.Version)"
     },
     {
@@ -30,7 +30,7 @@ For example, this JSON:
         "Version": "2014.01.16",
         "Source": "https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7",
         "URL": "https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7/file/107404/1/Get-FolderItem.ps1",
-        "Path": "{0}\\scriptcenter_release_cache\\Get-FolderItem-{1}\\Get-FolderItem.ps1",
+        "Path": "{0}\\REQUIREMENTS.json\\Get-FolderItem-{1}\\Get-FolderItem.ps1",
         "Path_f": "@($env:Temp , $requirement.Version)",
         "Import": "."
     }
@@ -44,8 +44,8 @@ Name        : pacparser
 Command     : pactester.exe
 Version     : 1.3.1
 URL         : https://github.com/pacparser/pacparser/releases/download/1.3.1/pacparser-1.3.1-win32.zip
-Path        : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\
-PathCommand : C:\Users\VertigoRay\AppData\Local\Temp\github_release_cache\pacparser-1.3.1-win32\pactester.exe
+Path        : C:\Users\VertigoRay\AppData\Local\Temp\REQUIREMENTS.json\pacparser-1.3.1-win32\
+PathCommand : C:\Users\VertigoRay\AppData\Local\Temp\REQUIREMENTS.json\pacparser-1.3.1-win32\pactester.exe
 
 Name        : Pester
 Command     : Invoke-Pester
@@ -59,7 +59,7 @@ Command     : Get-FolderItem
 Version     : 2014.01.16
 Source      : https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7
 URL         : https://gallery.technet.microsoft.com/scriptcenter/Get-Deeply-Nested-Files-a2148fd7/file/107404/1/Get-FolderItem.ps1
-Path        : C:\Users\VertigoRay\AppData\Local\Temp\scriptcenter_release_cache\Get-FolderItem-2014.01.16\Get-FolderItem.ps1
+Path        : C:\Users\VertigoRay\AppData\Local\Temp\REQUIREMENTS.json\Get-FolderItem-2014.01.16\Get-FolderItem.ps1
 Import      : .
 ```
 
