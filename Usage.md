@@ -183,7 +183,7 @@ PS C:\> [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
 QVy1PB7sTxfy4pqfZM1U
 ```
 
-Now that I've explained that, here's an example REQUIREMENTS.json entry the decodes `$env:GitPrivateToken`:
+Now that I've explained that, here's an example REQUIREMENTS.json entry that decodes `$env:GitPrivateToken`:
 
 ```json
 [
