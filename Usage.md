@@ -177,7 +177,8 @@ PS C:\> $env:GitPrivateToken
 *No, that's not my Private Token ... [I used the example one](https://gitlab.com/help/api/README.md#introduction). Also, that's the string that I set in Global Properties.*  Then I just need to decode this secure string so I can pass it to my URL:
 
 ```powershell
-PS C:\> $BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR((ConvertTo-SecureString $env:GitPrivateToken))
+PS C:\> $SecureString = ConvertTo-SecureString $env:GitPrivateToken
+PS C:\> $BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecureString)
 PS C:\> [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
 QVy1PB7sTxfy4pqfZM1U
 ```
