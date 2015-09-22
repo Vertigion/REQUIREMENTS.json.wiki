@@ -110,19 +110,20 @@ Okay ... I'll try to explain it without all the code:
   1. `C:\Scripts\REQUIREMENTS.json`
   1. `C:\Temp\REQUIREMENTS.json`
 
-## Work from Local
+## Work from env:Temp
 
 ```json
 [
-	{
-		"Command": "Write-Log",
-		"Version": "1.1.1",
-		"URL": "https://github.com/UNT-CAS-ITS/Write-Log/archive/v{0}.zip",
-		"URL_f": "$requirement.Version",
-		"Path": ".\\Write-Log-{0}\\Write-Log.ps1",
-		"Path_f": "$requirement.Version",
-		"Import": "."
-	}
+    {
+        "Command": "Write-Log",
+        "Version": "1.1.1",
+        "URL": "https://github.com/UNT-CAS-ITS/Write-Log/archive/v{0}.zip",
+        "URL_f": "$requirement.Version",
+        "Path": "{0}\\REQUIREMENTS.json\\Write-Log-{1}\\",
+        "Path_f": "@($env:Temp , $requirement.Version)",
+        "Import": ". {0}\\Write-Log-{1}\\Write-Log.ps1",
+        "Import_f": "@($Path , $requirement.Version)"
+    }
 ]
 ```
 
