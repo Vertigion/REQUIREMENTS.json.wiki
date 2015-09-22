@@ -166,7 +166,7 @@ This is my preferred way of doing things.
 
 ## Download from GitLab using a Private Token
 
-[GitLab](https://gitlab.com) uses [Private Tokens](https://gitlab.com/help/api/README.md#introduction) to allow authentication via scripts. In order to use the method as shown, you will need to find a way to store [your Private Token](https://gitlab.com/profile/account) in a secure way. On my [Jenkins server](https://jenkins-ci.org), I've set an environment variable (`$env:GitPrivateToken`) that is a secure string converted to a string for storage:
+[GitLab](https://gitlab.com) uses [Private Tokens](https://gitlab.com/help/api/README.md#introduction) to allow authentication via scripts. In order to use the method as shown, you will need to find a way to store [your Private Token](https://gitlab.com/profile/account) in a secure way. On my [Jenkins server](https://jenkins-ci.org), I've [set an environment variable](http://stackoverflow.com/a/19547770/615422) (`$env:GitPrivateToken`) that is a secure string converted to a string for storage:
 
 ```powershell
 PS C:\> $env:GitPrivateToken = "QVy1PB7sTxfy4pqfZM1U" | ConvertTo-SecureString -AsPlainText -Force | ConvertFrom-SecureString
@@ -174,7 +174,7 @@ PS C:\> $env:GitPrivateToken
 01000000d08c9ddf0115d1118c7a00c04fc297eb0000000009380a4882bd2e4aa84558b0eb0768d40000000002000000000003660000c000000010000000982605d41c71805326326357f52e44d90000000004800000a00000001000000063f5f17604f4f897a1f53012c023864630000000b8f769bf41d32ac0b5f495db3904ea9d78ee8e668587bd398c342d6fc00fda80d4a9508dc61a96601bc18c713a27bbf114000000140195bae5c767de634decdd92131ecee4bf8ef9
 ```
 
-*No, that's not my Private Token ... [I used the example one](https://gitlab.com/help/api/README.md#introduction).*  Then I just need to decode this secure string so I can pass it to my URL:
+*No, that's not my Private Token ... [I used the example one](https://gitlab.com/help/api/README.md#introduction). Also, that's the string that I set in Global Properties.*  Then I just need to decode this secure string so I can pass it to my URL:
 
 ```powershell
 PS C:\> $BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR((ConvertTo-SecureString $env:GitPrivateToken))
