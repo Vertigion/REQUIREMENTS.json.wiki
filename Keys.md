@@ -79,7 +79,7 @@ This is an *expected, required key*. This key will be evaluated with [Path_f](#p
 $Path = $requirement.Path -f $requirement.Path_f
 ```
 
-This key defines the local location to place the downloaded file. If your `Path` is a folder, `Path` must end in a `\`. Explation:
+This key defines the local location to place the downloaded file. If your `Path` is a folder, `Path` must end in a `\`. Explanation:
 
 ```json
 "Path": "C:\\Temp\\",
