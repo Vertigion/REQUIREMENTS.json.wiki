@@ -26,7 +26,7 @@ This also shows use of `Unblock-File` because I've seen cases where the download
 
 ```powershell
 $REQUIREMENTS_JSON = @{
-    'version' = 'v1.5';
+    'version' = 'v1.5.2';
     'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
@@ -38,11 +38,13 @@ if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
 Invoke-Expression (Get-Content ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) | Out-String)
 ```
 
+***Note:*** *If you take this code, don't forget to update the version key from v1.5.2 to the [latest version](/Vertigion/REQUIREMENTS.json/releases/latest).*
+
 ## Pull from GitHub and Cache for a Day
 
 ```posh
 $REQUIREMENTS_JSON = @{
-    'version' = 'v1.5';
+    'version' = 'v1.5.2';
     'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
@@ -57,6 +59,8 @@ if (
 Invoke-Expression (Get-Content ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) | Out-String)
 ```
 
+***Note:*** *If you take this code, don't forget to update the version key from v1.5.2 to the [latest version](/Vertigion/REQUIREMENTS.json/releases/latest).*
+
 ## How I Use with Jenkins
 
 When using this in [Jenkins](https://jenkins-ci.org), I like to break out the download of the into a separate *Build Step*. This *Build Step* downloads the file so my [Jenkins](https://jenkins-ci.org) server isn't downloading the `requirements.ps1` from GitHub over and over. I have several hourly jobs that utilize this method.
@@ -65,7 +69,7 @@ I create a *Windows PowerShell* Build Step as shown:
 
 ```powershell
 $REQUIREMENTS_JSON = @{
-    'version' = 'v1.5';
+    'version' = 'v1.5.2';
     'url' = 'https://raw.githubusercontent.com/Vertigion/REQUIREMENTS.json/{0}/requirements.ps1';
     'path' = "${env:Temp}\REQUIREMENTS.json\requirements_{0}.ps1"
 }
@@ -76,6 +80,8 @@ if (-not (Test-Path ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version))) {
 }
 ($REQUIREMENTS_JSON.path -f $REQUIREMENTS_JSON.version) | Export-Clixml 'REQUIREMENTS_PS1'
 ```
+
+***Note:*** *If you take this code, don't forget to update the version key from v1.5.2 to the [latest version](/Vertigion/REQUIREMENTS.json/releases/latest).*
 
 The last line of the previous step stores the path to a file so it can be picked up by the next *Build Step*. Unfortunately, the environment variables won't carry to the next *Build Step* without help. You might be able to use [EnvInject Plugin](https://wiki.jenkins-ci.org/display/JENKINS/EnvInject+Plugin), but my way works fine for me without using another plugin.
 
