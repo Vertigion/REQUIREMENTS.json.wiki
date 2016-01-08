@@ -74,3 +74,13 @@ Then I use this to run the `.exe`:
 ```powershell
 & $pactester -p $pac.Name -u $url
 ```
+
+# Cannot overwrite variable REQUIREMENTS
+
+While debugging, you may run into this error message: `SessionStateUnauthorizedAccessException: Cannot overwrite variable REQUIREMENTS because it is read-only or constant.`
+
+You will need to removed the variable before you can re-test. When removing the variable, you will need to use `-Force` as shown:
+
+```powershell
+Remove-Variable -Scope global -Name REQUIREMENTS -Force
+```
